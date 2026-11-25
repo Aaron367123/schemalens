@@ -195,7 +195,7 @@ def check_columns(
                     Finding(
                         "whitespace", "medium" if is_key else "low", tname, (col.name,),
                         col.whitespace_padded,
-                        f"{col.whitespace_padded} value(s) in {loc} have leading/trailing whitespace"
+                        f"{col.whitespace_padded} row(s) in {loc} have leading/trailing whitespace"
                         + (" (key column: joins will silently fail)" if is_key else ""),
                         _sample(samples),
                     )
