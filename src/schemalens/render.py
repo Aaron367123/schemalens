@@ -94,7 +94,7 @@ def to_mermaid(a: Analysis, columns: str = "all") -> str:
     for r in a.relationships:
         parent_side = "|o" if r.child_nullable else "||"
         child_side = "o|" if r.one_to_one else "o{"
-        lbl = ",".join(r.child_columns)
+        lbl = ",".join(r.child_columns).replace('"', "'")
         if r.origin == "inferred":
             lbl += f" ({r.confidence:.2f})"
         lines.append(
