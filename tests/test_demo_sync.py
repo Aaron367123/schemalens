@@ -22,7 +22,8 @@ def test_demo_uses_relative_paths_and_pinned_cdns():
     html = (ROOT / "demo" / "index.html").read_text(encoding="utf-8")
     js = (ROOT / "demo" / "app.js").read_text(encoding="utf-8")
     assert 'src="app.js"' in html and 'href="app.css"' in html
-    assert "/pyodide/v0.26.4/full/" in js and "mermaid@11.4.1" in js
+    assert 'PYODIDE_VERSION = "0.26.4"' in js and "/pyodide/v${PYODIDE_VERSION}/full/" in js
+    assert "mermaid@11.4.1" in js
     assert 'fetch("py/manifest.json")' in js and 'fetch("samples/manifest.json")' in js
     samples = json.loads((ROOT / "demo" / "samples" / "manifest.json").read_text())
     for name, files in samples.items():
