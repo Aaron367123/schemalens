@@ -47,7 +47,8 @@ def _sev(s: str) -> str:
 
 
 def _bar(x: float) -> str:
-    return f'<span class="bar"><i style="width:{max(0.0, min(1.0, x)) * 100:.0f}%"></i></span>{x:.2f}'
+    return (f'<span style="white-space:nowrap"><span class="bar"><i style="width:{max(0.0, min(1.0, x)) * 100:.0f}%">'
+            f"</i></span>{x:.2f}</span>")
 
 
 def to_html(a: Analysis, title: str | None = None) -> str:
