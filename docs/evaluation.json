@@ -1,0 +1,1698 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "commit": "1427cd5",
+    "date": "2026-11-25",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "frozen_commit": "1427cd5"
+  },
+  "results": [
+    {
+      "dataset": "chinook",
+      "role": "development",
+      "tables": 11,
+      "declared_pks": 11,
+      "declared_fks": 11,
+      "sqlite": {
+        "dataset": "chinook",
+        "variant": "sqlite",
+        "pk": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fk": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "pk_errors": [],
+        "fk_errors": [],
+        "seconds": 0.35
+      },
+      "csv": {
+        "dataset": "chinook",
+        "variant": "csv",
+        "pk": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fk": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "pk_errors": [],
+        "fk_errors": [],
+        "seconds": 0.44
+      },
+      "messy": {
+        "baseline_findings": [
+          "whitespace:Customer.City",
+          "whitespace:Invoice.BillingCity"
+        ],
+        "runs": [
+          {
+            "injected": 15,
+            "detected": 15,
+            "recall": 1.0,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 2
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 1,
+                "detected": 1
+              },
+              "empty_vs_null": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [],
+            "pre_existing": [
+              "whitespace:Customer.City",
+              "whitespace:Invoice.BillingCity"
+            ],
+            "false_alarms": [],
+            "seed": 1,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "PlaylistTrack",
+                "column": "PlaylistId",
+                "rows": 174,
+                "note": "references missing Playlist.PlaylistId values [1018, 1019]"
+              },
+              {
+                "kind": "orphans",
+                "table": "Track",
+                "column": "GenreId",
+                "rows": 70,
+                "note": "references missing Genre.GenreId values [1025, 1026]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Album",
+                "column": "AlbumId",
+                "rows": 7,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Genre",
+                "column": "GenreId",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "Customer",
+                "column": "CustomerId",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "Invoice",
+                "column": "InvoiceId",
+                "rows": 8,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "Invoice",
+                "column": "BillingAddress",
+                "rows": 8,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "Invoice",
+                "column": "BillingState",
+                "rows": 8,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Track",
+                "column": "Composer",
+                "rows": 70,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Invoice",
+                "column": "BillingCountry",
+                "rows": 8,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "Invoice",
+                "column": "InvoiceDate",
+                "rows": 8,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Invoice",
+                "column": "BillingPostalCode",
+                "rows": 8,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customer",
+                "column": "PostalCode",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Track",
+                "column": "Bytes",
+                "rows": 70,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Track",
+                "column": "Milliseconds",
+                "rows": 70,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          },
+          {
+            "injected": 15,
+            "detected": 15,
+            "recall": 1.0,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 2
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 1,
+                "detected": 1
+              },
+              "empty_vs_null": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [],
+            "pre_existing": [
+              "whitespace:Customer.City",
+              "whitespace:Invoice.BillingCity"
+            ],
+            "false_alarms": [],
+            "seed": 2,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "PlaylistTrack",
+                "column": "TrackId",
+                "rows": 174,
+                "note": "references missing Track.TrackId values [4503, 4504]"
+              },
+              {
+                "kind": "orphans",
+                "table": "Track",
+                "column": "AlbumId",
+                "rows": 70,
+                "note": "references missing Album.AlbumId values [1347, 1348]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Customer",
+                "column": "CustomerId",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Artist",
+                "column": "ArtistId",
+                "rows": 6,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "Genre",
+                "column": "GenreId",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "InvoiceLine",
+                "column": "InvoiceLineId",
+                "rows": 45,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "Customer",
+                "column": "Country",
+                "rows": 3,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "Invoice",
+                "column": "BillingPostalCode",
+                "rows": 8,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Invoice",
+                "column": "BillingAddress",
+                "rows": 8,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Track",
+                "column": "Composer",
+                "rows": 70,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "Invoice",
+                "column": "InvoiceDate",
+                "rows": 8,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customer",
+                "column": "PostalCode",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Invoice",
+                "column": "BillingState",
+                "rows": 8,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Invoice",
+                "column": "Total",
+                "rows": 8,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Track",
+                "column": "Milliseconds",
+                "rows": 70,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          },
+          {
+            "injected": 15,
+            "detected": 15,
+            "recall": 1.0,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 2
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 1,
+                "detected": 1
+              },
+              "empty_vs_null": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [],
+            "pre_existing": [
+              "whitespace:Customer.City",
+              "whitespace:Invoice.BillingCity"
+            ],
+            "false_alarms": [],
+            "seed": 3,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "Customer",
+                "column": "SupportRepId",
+                "rows": 3,
+                "note": "references missing Employee.EmployeeId values [1008, 1009]"
+              },
+              {
+                "kind": "orphans",
+                "table": "PlaylistTrack",
+                "column": "TrackId",
+                "rows": 174,
+                "note": "references missing Track.TrackId values [4503, 4504]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Invoice",
+                "column": "InvoiceId",
+                "rows": 8,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Customer",
+                "column": "CustomerId",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "InvoiceLine",
+                "column": "InvoiceLineId",
+                "rows": 45,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "Genre",
+                "column": "GenreId",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "Invoice",
+                "column": "BillingPostalCode",
+                "rows": 8,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "Track",
+                "column": "Composer",
+                "rows": 70,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Invoice",
+                "column": "BillingState",
+                "rows": 7,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Customer",
+                "column": "Country",
+                "rows": 3,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "Invoice",
+                "column": "InvoiceDate",
+                "rows": 8,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customer",
+                "column": "PostalCode",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customer",
+                "column": "State",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Track",
+                "column": "Milliseconds",
+                "rows": 70,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Invoice",
+                "column": "Total",
+                "rows": 8,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "northwind",
+      "role": "development",
+      "tables": 13,
+      "declared_pks": 13,
+      "declared_fks": 13,
+      "sqlite": {
+        "dataset": "northwind",
+        "variant": "sqlite",
+        "pk": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8462,
+          "f1": 0.9167
+        },
+        "fk": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8462,
+          "f1": 0.9167
+        },
+        "pk_errors": [
+          {
+            "table": "CustomerCustomerDemo",
+            "declared": [
+              "CustomerID",
+              "CustomerTypeID"
+            ],
+            "inferred": null,
+            "type": "missed",
+            "reason": "table is empty: nothing to infer from"
+          },
+          {
+            "table": "CustomerDemographics",
+            "declared": [
+              "CustomerTypeID"
+            ],
+            "inferred": null,
+            "type": "missed",
+            "reason": "table is empty: nothing to infer from"
+          }
+        ],
+        "fk_errors": [
+          {
+            "type": "false_negative",
+            "relationship": "CustomerCustomerDemo.CustomerID -> Customers.CustomerID",
+            "reason": "child table is empty"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "CustomerCustomerDemo.CustomerTypeID -> CustomerDemographics.CustomerTypeID",
+            "reason": "child table is empty"
+          }
+        ],
+        "seconds": 8.46
+      },
+      "csv": {
+        "dataset": "northwind",
+        "variant": "csv",
+        "pk": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8462,
+          "f1": 0.9167
+        },
+        "fk": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8462,
+          "f1": 0.9167
+        },
+        "pk_errors": [
+          {
+            "table": "CustomerCustomerDemo",
+            "declared": [
+              "CustomerID",
+              "CustomerTypeID"
+            ],
+            "inferred": null,
+            "type": "missed",
+            "reason": "table is empty: nothing to infer from"
+          },
+          {
+            "table": "CustomerDemographics",
+            "declared": [
+              "CustomerTypeID"
+            ],
+            "inferred": null,
+            "type": "missed",
+            "reason": "table is empty: nothing to infer from"
+          }
+        ],
+        "fk_errors": [
+          {
+            "type": "false_negative",
+            "relationship": "CustomerCustomerDemo.CustomerID -> Customers.CustomerID",
+            "reason": "child table is empty"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "CustomerCustomerDemo.CustomerTypeID -> CustomerDemographics.CustomerTypeID",
+            "reason": "child table is empty"
+          }
+        ],
+        "seconds": 7.46
+      },
+      "messy": {
+        "baseline_findings": [
+          "inconsistent_date_format:Orders.OrderDate",
+          "inconsistent_date_format:Orders.RequiredDate",
+          "inconsistent_date_format:Orders.ShippedDate",
+          "whitespace:Customers.CustomerID",
+          "whitespace:Orders.CustomerID",
+          "whitespace:Suppliers.ContactName",
+          "whitespace:Suppliers.Country"
+        ],
+        "runs": [
+          {
+            "injected": 16,
+            "detected": 16,
+            "recall": 1.0,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 2
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "empty_vs_null": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [],
+            "pre_existing": [
+              "inconsistent_date_format:Orders.ShippedDate",
+              "whitespace:Customers.CustomerID",
+              "whitespace:Orders.CustomerID",
+              "whitespace:Suppliers.ContactName",
+              "whitespace:Suppliers.Country"
+            ],
+            "false_alarms": [],
+            "seed": 1,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "Orders",
+                "column": "EmployeeID",
+                "rows": 326,
+                "note": "references missing Employees.EmployeeID values [1009, 1010]"
+              },
+              {
+                "kind": "orphans",
+                "table": "Products",
+                "column": "CategoryID",
+                "rows": 3,
+                "note": "references missing Categories.CategoryID values [1008, 1009]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Suppliers",
+                "column": "SupplierID",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Orders",
+                "column": "OrderID",
+                "rows": 326,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "Territories",
+                "column": "TerritoryID",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "Products",
+                "column": "ProductID",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "Suppliers",
+                "column": "ContactTitle",
+                "rows": 3,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "Orders",
+                "column": "ShipPostalCode",
+                "rows": 326,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Orders",
+                "column": "ShipName",
+                "rows": 326,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Customers",
+                "column": "Country",
+                "rows": 3,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "Orders",
+                "column": "RequiredDate",
+                "rows": 326,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "Orders",
+                "column": "OrderDate",
+                "rows": 326,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customers",
+                "column": "City",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customers",
+                "column": "PostalCode",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Products",
+                "column": "UnitsOnOrder",
+                "rows": 3,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Orders",
+                "column": "Freight",
+                "rows": 326,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          },
+          {
+            "injected": 16,
+            "detected": 16,
+            "recall": 1.0,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 2
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "empty_vs_null": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [],
+            "pre_existing": [
+              "inconsistent_date_format:Orders.OrderDate",
+              "whitespace:Customers.CustomerID",
+              "whitespace:Orders.CustomerID",
+              "whitespace:Suppliers.ContactName",
+              "whitespace:Suppliers.Country"
+            ],
+            "false_alarms": [],
+            "seed": 2,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "Orders",
+                "column": "CustomerID",
+                "rows": 326,
+                "note": "references missing Customers.CustomerID values ['ORPHAN0', 'ORPHAN1']"
+              },
+              {
+                "kind": "orphans",
+                "table": "Territories",
+                "column": "RegionID",
+                "rows": 3,
+                "note": "references missing Regions.RegionID values [1004, 1005]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Territories",
+                "column": "TerritoryID",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Suppliers",
+                "column": "SupplierID",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "Products",
+                "column": "ProductID",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "Customers",
+                "column": "CustomerID",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "Orders",
+                "column": "ShipName",
+                "rows": 326,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "Orders",
+                "column": "ShipCity",
+                "rows": 326,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Customers",
+                "column": "Country",
+                "rows": 3,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Suppliers",
+                "column": "Region",
+                "rows": 3,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "Orders",
+                "column": "RequiredDate",
+                "rows": 326,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "Orders",
+                "column": "ShippedDate",
+                "rows": 326,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Orders",
+                "column": "ShipPostalCode",
+                "rows": 326,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customers",
+                "column": "Address",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Order Details",
+                "column": "Discount",
+                "rows": 500,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Products",
+                "column": "ReorderLevel",
+                "rows": 3,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          },
+          {
+            "injected": 16,
+            "detected": 16,
+            "recall": 1.0,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 2
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "empty_vs_null": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [],
+            "pre_existing": [
+              "inconsistent_date_format:Orders.OrderDate",
+              "whitespace:Customers.CustomerID",
+              "whitespace:Orders.CustomerID",
+              "whitespace:Suppliers.ContactName",
+              "whitespace:Suppliers.Country"
+            ],
+            "false_alarms": [],
+            "seed": 3,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "EmployeeTerritories",
+                "column": "EmployeeID",
+                "rows": 3,
+                "note": "references missing Employees.EmployeeID values [1009, 1010]"
+              },
+              {
+                "kind": "orphans",
+                "table": "Orders",
+                "column": "CustomerID",
+                "rows": 326,
+                "note": "references missing Customers.CustomerID values ['ORPHAN0', 'ORPHAN1']"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Customers",
+                "column": "CustomerID",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "Territories",
+                "column": "TerritoryID",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "Orders",
+                "column": "OrderID",
+                "rows": 326,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "Products",
+                "column": "ProductID",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "Orders",
+                "column": "ShipAddress",
+                "rows": 326,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "Orders",
+                "column": "ShipCity",
+                "rows": 326,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Customers",
+                "column": "Region",
+                "rows": 3,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "Orders",
+                "column": "ShipCountry",
+                "rows": 326,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "Orders",
+                "column": "ShippedDate",
+                "rows": 326,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "Orders",
+                "column": "RequiredDate",
+                "rows": 326,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customers",
+                "column": "PostalCode",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "empty_vs_null",
+                "table": "Customers",
+                "column": "Address",
+                "rows": 3,
+                "note": "empty strings alongside NULLs"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Products",
+                "column": "ReorderLevel",
+                "rows": 3,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "Order Details",
+                "column": "Quantity",
+                "rows": 500,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "sakila",
+      "role": "held-out",
+      "tables": 16,
+      "declared_pks": 16,
+      "declared_fks": 22,
+      "sqlite": {
+        "dataset": "sakila",
+        "variant": "sqlite",
+        "pk": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9333,
+          "recall": 0.875,
+          "f1": 0.9032
+        },
+        "fk": {
+          "tp": 19,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.8636,
+          "recall": 0.8636,
+          "f1": 0.8636
+        },
+        "pk_errors": [
+          {
+            "table": "film_category",
+            "declared": [
+              "film_id",
+              "category_id"
+            ],
+            "inferred": [
+              "film_id"
+            ],
+            "type": "wrong",
+            "reason": "composite key not searched: single column film_id is unique in the data and scored 0.50 (>= 0.5)"
+          },
+          {
+            "table": "film_text",
+            "declared": [
+              "film_id"
+            ],
+            "inferred": null,
+            "type": "missed",
+            "reason": "table is empty: nothing to infer from"
+          }
+        ],
+        "fk_errors": [
+          {
+            "type": "false_positive",
+            "relationship": "film.film_id -> film_category.film_id",
+            "confidence": 1.0,
+            "reason": "100.0% of 1000 distinct values (and 100.0% of rows) found in film_category.film_id (+0.35); name: same name as parent key 'film_id' (+0.50); types: int -> int (+0.15); best of 4 candidate parents (next: payment.payment_id at 0.00)"
+          },
+          {
+            "type": "false_positive",
+            "relationship": "film.rental_duration -> rental.rental_id",
+            "confidence": 0.775,
+            "reason": "100.0% of 5 distinct values (and 100.0% of rows) found in rental.rental_id (+0.35); name: 'rental_duration' contains the parent table name 'rental' (+0.38); types: int -> int (+0.15); only 5 distinct value(s): weak evidence (-0.10); best of 11 candidate parents (next: payment.payment_id at 0.00)"
+          },
+          {
+            "type": "false_positive",
+            "relationship": "store.store_id -> store.manager_staff_id",
+            "confidence": 0.65,
+            "reason": "100.0% of 2 distinct values (and 100.0% of rows) found in store.manager_staff_id (+0.35); name: 'store_id' = <store> + key suffix (+0.50); types: int -> int (+0.15); 'store_id' is store's own key (-0.35); best of 14 candidate parents (next: payment.payment_id at 0.00)"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "film.language_id -> language.language_id",
+            "reason": "child column holds only [1]: treated as boolean-like and not considered as a foreign key"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "film.original_language_id -> language.language_id",
+            "reason": "child column has no values"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "film_category.film_id -> film.film_id",
+            "reason": "dropped in favour of the reverse direction film.film_id -> film_category.film_id: the two columns hold identical key sets (one-to-one), and the tie (1.00 each) was broken the wrong way"
+          }
+        ],
+        "seconds": 3.53
+      },
+      "csv": {
+        "dataset": "sakila",
+        "variant": "csv",
+        "pk": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9333,
+          "recall": 0.875,
+          "f1": 0.9032
+        },
+        "fk": {
+          "tp": 19,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.8636,
+          "recall": 0.8636,
+          "f1": 0.8636
+        },
+        "pk_errors": [
+          {
+            "table": "film_category",
+            "declared": [
+              "film_id",
+              "category_id"
+            ],
+            "inferred": [
+              "film_id"
+            ],
+            "type": "wrong",
+            "reason": "composite key not searched: single column film_id is unique in the data and scored 0.50 (>= 0.5)"
+          },
+          {
+            "table": "film_text",
+            "declared": [
+              "film_id"
+            ],
+            "inferred": null,
+            "type": "missed",
+            "reason": "table is empty: nothing to infer from"
+          }
+        ],
+        "fk_errors": [
+          {
+            "type": "false_positive",
+            "relationship": "film.film_id -> film_category.film_id",
+            "confidence": 1.0,
+            "reason": "100.0% of 1000 distinct values (and 100.0% of rows) found in film_category.film_id (+0.35); name: same name as parent key 'film_id' (+0.50); types: int -> int (+0.15); best of 4 candidate parents (next: payment.payment_id at 0.00)"
+          },
+          {
+            "type": "false_positive",
+            "relationship": "film.rental_duration -> rental.rental_id",
+            "confidence": 0.775,
+            "reason": "100.0% of 5 distinct values (and 100.0% of rows) found in rental.rental_id (+0.35); name: 'rental_duration' contains the parent table name 'rental' (+0.38); types: int -> int (+0.15); only 5 distinct value(s): weak evidence (-0.10); best of 11 candidate parents (next: payment.payment_id at 0.00)"
+          },
+          {
+            "type": "false_positive",
+            "relationship": "store.store_id -> store.manager_staff_id",
+            "confidence": 0.65,
+            "reason": "100.0% of 2 distinct values (and 100.0% of rows) found in store.manager_staff_id (+0.35); name: 'store_id' = <store> + key suffix (+0.50); types: int -> int (+0.15); 'store_id' is store's own key (-0.35); best of 14 candidate parents (next: payment.payment_id at 0.00)"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "film.language_id -> language.language_id",
+            "reason": "child column holds only [1]: treated as boolean-like and not considered as a foreign key"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "film.original_language_id -> language.language_id",
+            "reason": "child column has no values"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "film_category.film_id -> film.film_id",
+            "reason": "dropped in favour of the reverse direction film.film_id -> film_category.film_id: the two columns hold identical key sets (one-to-one), and the tie (1.00 each) was broken the wrong way"
+          }
+        ],
+        "seconds": 3.73
+      },
+      "messy": {
+        "baseline_findings": [],
+        "runs": [
+          {
+            "injected": 12,
+            "detected": 11,
+            "recall": 0.9167,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 1
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [
+              {
+                "kind": "orphans",
+                "table": "film",
+                "column": "language_id",
+                "rows": 20,
+                "note": "references missing language.language_id values [1006, 1007]"
+              }
+            ],
+            "pre_existing": [],
+            "false_alarms": [],
+            "seed": 1,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "inventory",
+                "column": "film_id",
+                "rows": 92,
+                "note": "references missing film.film_id values [2000, 2001]"
+              },
+              {
+                "kind": "orphans",
+                "table": "film",
+                "column": "language_id",
+                "rows": 20,
+                "note": "references missing language.language_id values [1006, 1007]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "address",
+                "column": "address_id",
+                "rows": 12,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "film",
+                "column": "film_id",
+                "rows": 20,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "country",
+                "column": "country_id",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "payment",
+                "column": "payment_id",
+                "rows": 321,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "film",
+                "column": "rating",
+                "rows": 20,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "film",
+                "column": "special_features",
+                "rows": 20,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "country",
+                "column": "last_update",
+                "rows": 3,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "actor",
+                "column": "last_update",
+                "rows": 4,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "payment",
+                "column": "amount",
+                "rows": 321,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "film",
+                "column": "length",
+                "rows": 20,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          },
+          {
+            "injected": 12,
+            "detected": 12,
+            "recall": 1.0,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 2
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [],
+            "pre_existing": [],
+            "false_alarms": [],
+            "seed": 2,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "payment",
+                "column": "rental_id",
+                "rows": 321,
+                "note": "references missing rental.rental_id values [17049, 17050]"
+              },
+              {
+                "kind": "orphans",
+                "table": "payment",
+                "column": "staff_id",
+                "rows": 321,
+                "note": "references missing staff.staff_id values [1002, 1003]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "payment",
+                "column": "payment_id",
+                "rows": 321,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "city",
+                "column": "city_id",
+                "rows": 12,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "rental",
+                "column": "rental_id",
+                "rows": 321,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "inventory",
+                "column": "inventory_id",
+                "rows": 92,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "film",
+                "column": "special_features",
+                "rows": 20,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "film",
+                "column": "rating",
+                "rows": 20,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "city",
+                "column": "last_update",
+                "rows": 12,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "film_actor",
+                "column": "last_update",
+                "rows": 109,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "film",
+                "column": "replacement_cost",
+                "rows": 20,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "payment",
+                "column": "amount",
+                "rows": 321,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          },
+          {
+            "injected": 12,
+            "detected": 12,
+            "recall": 1.0,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 2
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 2
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [],
+            "pre_existing": [],
+            "false_alarms": [
+              {
+                "id": "orphaned_rows:film.rental_duration",
+                "message": "20 row(s) (2.0%) in film.rental_duration reference 3 value(s) missing from rental.rental_id"
+              }
+            ],
+            "seed": 3,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "film_category",
+                "column": "category_id",
+                "rows": 20,
+                "note": "references missing category.category_id values [1016, 1017]"
+              },
+              {
+                "kind": "orphans",
+                "table": "customer",
+                "column": "store_id",
+                "rows": 12,
+                "note": "references missing store.store_id values [1002, 1003]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "inventory",
+                "column": "inventory_id",
+                "rows": 92,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "customer",
+                "column": "customer_id",
+                "rows": 12,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "city",
+                "column": "city_id",
+                "rows": 12,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "rental",
+                "column": "rental_id",
+                "rows": 321,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "film",
+                "column": "special_features",
+                "rows": 20,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "film",
+                "column": "rating",
+                "rows": 20,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "customer",
+                "column": "create_date",
+                "rows": 12,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "payment",
+                "column": "payment_date",
+                "rows": 321,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "film",
+                "column": "replacement_cost",
+                "rows": 20,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "film",
+                "column": "rental_duration",
+                "rows": 20,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

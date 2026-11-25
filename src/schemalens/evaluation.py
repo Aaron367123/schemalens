@@ -99,7 +99,10 @@ def score_keys(a: Analysis, truth_pks: dict[str, tuple[str, ...]]) -> tuple[PRF,
             reason = "table has no declared primary key"
         else:
             cand = next((k for k in a.candidates.get(t, []) if set(k.columns) == set(truth)), None)
-            if cand is None:
+            if cand is None and len(truth) > 1 and pred.exact and len(pred_cols) == 1 and pred.score >= 0.5:
+                reason = (f"composite key not searched: single column {pred_cols[0]} is unique in the data "
+                          f"and scored {pred.score:.2f} (>= 0.5)")
+            elif cand is None:
                 reason = "declared key is not unique/non-null in the data, or was not searched"
             else:
                 reason = f"declared key ranked lower ({cand.score:.2f} vs {pred.score:.2f})"
@@ -136,7 +139,11 @@ def _explain_fn(a: Analysis, fk: ForeignKeyRef, predicted: dict) -> str:
         return f"declared child column {cc} not found in {ct}"
     if col.present == 0:
         return "child column has no values"
-    if col.inferred_type not in CHILD_TYPES or col.boolean_like:
+    if col.boolean_like:
+        vals = sorted(col.canonical_counts())
+        return (f"child column holds only {vals}: treated as boolean-like and not considered as a "
+                "foreign key")
+    if col.inferred_type not in CHILD_TYPES:
         return f"child column type '{col.inferred_type}' is not considered as a foreign key"
     if (pt, pc) not in a.diagnostics.get("targets", set()):
         pk = a.primary_keys.get(pt)
@@ -147,6 +154,11 @@ def _explain_fn(a: Analysis, fk: ForeignKeyRef, predicted: dict) -> str:
     if hit is None:
         return "child values are not sufficiently contained in the parent key (containment below threshold)"
     sugg = any(s.child_table == ct and s.child_columns == (cc,) for s in a.suggestions)
+    rev = next((r for r in a.relationships if r.child_table == pt and r.child_columns == (pc,)
+                and r.parent_table == ct and r.parent_columns == (cc,)), None)
+    if rev is not None and scored and scored[0] is hit:
+        return (f"dropped in favour of the reverse direction {rev.label()}: the two columns hold identical "
+                f"key sets (one-to-one), and the tie ({hit.confidence:.2f} each) was broken the wrong way")
     if scored and scored[0] is not hit:
         return (f"lost to {scored[0].parent_table}.{scored[0].parent_columns[0]} "
                 f"({scored[0].confidence:.2f} vs {hit.confidence:.2f})")
