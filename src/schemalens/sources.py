@@ -58,8 +58,8 @@ class Source(ABC):
     def declared_foreign_keys(self) -> list[ForeignKeyRef]:
         return []
 
-    def close(self) -> None:  # pragma: no cover - trivial
-        pass
+    def close(self) -> None:  # noqa: B027 - optional hook, default does nothing
+        return None
 
     def __enter__(self) -> Source:
         return self

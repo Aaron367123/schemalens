@@ -123,11 +123,11 @@ def make_messy(src: str | Path, dst: str | Path, seed: int = 1) -> list[dict]:
     # ---- duplicate keys / null keys (by inserting extra rows) -------------
     single_pk = [t for t, p in pks.items() if len(p) == 1 and nrows[t] >= 20]
     rng.shuffle(single_pk)
-    for t in single_pk[:PER_KIND]:
+    for t in single_pk[0::2][:PER_KIND]:  # alternate tables between the two kinds
         ids = rowids(t)
         con.execute(f"INSERT INTO {qi(t)} SELECT * FROM {qi(t)} WHERE rowid IN ({','.join(map(str, ids))})")
         record("duplicate_key", t, pks[t][0], len(ids), "exact duplicate rows inserted (double load)")
-    for t in single_pk[PER_KIND:PER_KIND * 2]:
+    for t in single_pk[1::2][:PER_KIND]:
         ids = rowids(t)
         c = pks[t][0]
         sel = ", ".join("NULL" if x == c else qi(x) for x in cols[t])
@@ -224,9 +224,9 @@ def make_messy(src: str | Path, dst: str | Path, seed: int = 1) -> list[dict]:
             if (t, c) in key_cols or (t, c) in touched:
                 continue
             vals = [v for v in col_values(t, c) if v is not None]
-            if vals and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals):
-                if len(set(vals)) > 2:
-                    numeric.append((t, c))
+            numeric_only = vals and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals)
+            if numeric_only and len(set(vals)) > 2:
+                numeric.append((t, c))
     rng.shuffle(numeric)
     for t, c in numeric[:PER_KIND]:
         ids = rowids(t, f"{qi(c)} IS NOT NULL")

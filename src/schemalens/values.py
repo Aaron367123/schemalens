@@ -66,8 +66,12 @@ SLASH_FAMILY = {"MM/DD/YYYY": "N/N/YYYY", "DD/MM/YYYY": "N/N/YYYY"}
 
 
 def _valid_iso_datetime(s: str) -> bool:
+    # Validate the date and hh:mm[:ss] part only; the regex already vetted the
+    # rest. (datetime.fromisoformat differs between Python 3.10 and 3.11+.)
+    head = s[:19].replace("T", " ")
+    fmt = "%Y-%m-%d %H:%M:%S" if len(head) == 19 and head[16] == ":" else "%Y-%m-%d %H:%M"
     try:
-        datetime.fromisoformat(s.replace("Z", "+00:00"))
+        datetime.strptime(head[: 19 if fmt.endswith("%S") else 16], fmt)
         return True
     except ValueError:
         return False

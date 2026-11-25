@@ -32,12 +32,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from make_messy import copy_without_constraints, make_messy  # noqa: E402
-
 from schemalens import __version__  # noqa: E402
 from schemalens.analyze import AnalysisOptions, analyze  # noqa: E402
 from schemalens.evaluation import evaluate_source, match_injections  # noqa: E402
 from schemalens.sources import CSVSource, SQLiteSource, export_csv  # noqa: E402
+
+from make_messy import copy_without_constraints, make_messy  # noqa: E402
 
 DATA = ROOT / "datasets"
 ROLES = {"chinook": "development", "northwind": "development", "sakila": "held-out"}
