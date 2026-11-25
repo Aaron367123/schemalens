@@ -40,6 +40,7 @@ class Analysis:
     findings: list[Finding]
     declared_used: bool = False
     timings: dict[str, float] = field(default_factory=dict)
+    diagnostics: dict = field(default_factory=dict, repr=False)  # every scored FK candidate
 
     def summary(self) -> dict:
         sev = {k: 0 for k in SEVERITY_ORDER}
@@ -113,7 +114,10 @@ def analyze(source: Source, options: AnalysisOptions | None = None) -> Analysis:
     timings["keys"] = time.perf_counter() - t1
 
     t2 = time.perf_counter()
-    rels, sugg = infer_relationships(tables, pks, candidates, opt.containment, opt.accept, opt.suggest)
+    diagnostics: dict = {}
+    rels, sugg = infer_relationships(
+        tables, pks, candidates, opt.containment, opt.accept, opt.suggest, diagnostics
+    )
     if declared_fks:
         declared_rels = []
         for fk in declared_fks:
@@ -158,6 +162,7 @@ def analyze(source: Source, options: AnalysisOptions | None = None) -> Analysis:
         findings=findings,
         declared_used=bool(declared_pks or declared_fks),
         timings=timings,
+        diagnostics=diagnostics,
     )
 
 

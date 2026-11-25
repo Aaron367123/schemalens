@@ -141,9 +141,17 @@ def infer_relationships(
     containment_threshold: float = 0.9,
     accept: float = ACCEPT,
     suggest: float = SUGGEST,
+    diagnostics: dict | None = None,
 ) -> tuple[list[Relationship], list[Relationship]]:
-    """Return (accepted, suggestions). At most one parent per child column."""
+    """Return (accepted, suggestions). At most one parent per child column.
+
+    If ``diagnostics`` is a dict it is filled with every scored candidate,
+    keyed by (child_table, child_column); the evaluation uses this to explain
+    misses.
+    """
     targets = _targets(tables, pks, candidates)
+    if diagnostics is not None:
+        diagnostics["targets"] = {(t.table, t.column.name) for t in targets}
     accepted: list[Relationship] = []
     suggestions: list[Relationship] = []
     for tname, tp in tables.items():
@@ -175,7 +183,7 @@ def infer_relationships(
                     continue
                 cont = len(inter) / len(c_vals)
                 row_cont = sum(c_counts[v] for v in inter) / total_rows
-                if not (cont >= containment_threshold or (row_cont >= 0.95 and cont >= 0.5)):
+                if not (cont >= containment_threshold or (row_cont >= 0.9 and cont >= 0.5)):
                     continue
                 passing += 1
                 scored.append(
@@ -192,6 +200,8 @@ def infer_relationships(
                     r.evidence.append(f"{passing - 1} other key column(s) also contain these values (-{pen:.2f})")
                 r.confidence = max(0.0, min(1.0, r.confidence))
             scored.sort(key=lambda r: (-r.confidence, -r.name_score, -r.parent_distinct, r.parent_table))
+            if diagnostics is not None:
+                diagnostics[(tname, col.name)] = list(scored)
             best = scored[0]
             if best.confidence >= accept:
                 if len(scored) > 1:
