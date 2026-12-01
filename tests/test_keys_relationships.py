@@ -37,6 +37,7 @@ def test_name_helpers():
         ("SupportRepId", "Employee", "EmployeeId", 0.7),
         ("ShipVia", "Shippers", "ShipperID", 0.5),
         ("Quantity", "Products", "ProductID", 0.0),
+        ("rental_duration", "rental", "rental_id", 0.0),   # describes a rental, doesn't point at one
     ],
 )
 def test_name_evidence(child, parent_table, parent_col, minimum):
@@ -96,6 +97,58 @@ def test_empty_table_has_no_key():
 
 def _rels(a):
     return {(r.child_table, r.child_columns[0], r.parent_table, r.parent_columns[0]) for r in a.relationships}
+
+
+def _films(n_films=40, rental_duration=None, language_ids=None):
+    """A small Sakila-shaped schema for the rules learned from the Sakila evaluation."""
+    films = [(i, f"Film {i}", (rental_duration or [3, 4, 5, 6, 7])[i % 5], (language_ids or [1])[i % len(language_ids or [1])])
+             for i in range(1, n_films + 1)]
+    return {
+        "film": _csv("film_id,title,rental_duration,language_id", films),
+        "language": _csv("language_id,name", [(i, f"Lang{i}") for i in range(1, 7)]),
+        "category": _csv("category_id,name", [(i, f"Cat{i}") for i in range(1, 9)]),
+        # every film has exactly one category, so film_id alone is unique here
+        "film_category": _csv("film_id,category_id", [(i, i % 8 + 1) for i in range(1, n_films + 1)]),
+        "rental": _csv("rental_id,film_id", [(i, i % n_films + 1) for i in range(1, 121)]),
+        "staff": _csv("staff_id,name", [(1, "Mike"), (2, "Jon")]),
+        "store": _csv("store_id,manager_staff_id", [(1, 1), (2, 2)]),
+    }
+
+
+def test_junction_key_found_even_when_one_column_is_unique():
+    a = _analyze_texts(_films())
+    assert a.primary_keys["film_category"].columns == ("film_id", "category_id")
+    rels = _rels(a)
+    assert ("film_category", "film_id", "film", "film_id") in rels
+    assert ("film", "film_id", "film_category", "film_id") not in rels   # not the reverse direction
+
+
+def test_attribute_named_after_a_table_is_not_a_reference():
+    rels = _rels(_analyze_texts(_films()))
+    assert not any(c == "rental_duration" for _, c, _, _ in rels)
+
+
+def test_own_key_does_not_reference_a_column_of_its_own_table():
+    rels = _rels(_analyze_texts(_films()))
+    assert ("store", "store_id", "store", "manager_staff_id") not in rels
+    assert ("store", "manager_staff_id", "staff", "staff_id") in rels
+
+
+def test_single_valued_column_named_after_a_key_is_still_a_reference():
+    rels = _rels(_analyze_texts(_films(language_ids=[1])))
+    assert ("film", "language_id", "language", "language_id") in rels
+
+
+def test_one_to_one_extension_table_keeps_its_single_key():
+    # customer_detail.customer_id is unique and named after customers: still this table's key,
+    # because no junction-style composite exists to replace it.
+    texts = {
+        "customers": _csv("customer_id,name", [(i, f"C{i}") for i in range(1, 31)]),
+        "customer_detail": _csv("customer_id,notes,score", [(i, f"note {i}", i % 4) for i in range(1, 31)]),
+    }
+    a = _analyze_texts(texts)
+    assert a.primary_keys["customer_detail"].columns == ("customer_id",)
+    assert ("customer_detail", "customer_id", "customers", "customer_id") in _rels(a)
 
 
 def test_shop_relationships_exact(shop_analysis, shop_csv_analysis):

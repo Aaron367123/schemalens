@@ -176,7 +176,14 @@ def find_candidate_keys(
                     duplicate_values=dups, null_rows=col.nulls,
                 )
             )
-    best_single = max((k.score for k in out if k.exact), default=0.0)
+    # A unique column named after *another* table's key (film_id in film_category) is more
+    # likely a reference that happens to be unique than this table's key, so it doesn't stop
+    # the composite search; a composite key still has to earn the junction bonus to beat it.
+    best_single = max(
+        (k.score for k in out
+         if k.exact and N.refers_to_other_table(k.columns[0], table.name, all_tables) is None),
+        default=0.0,
+    )
     if best_single < 0.5 and composite_max_columns >= 2 and table.rows_profiled > 1:
         out.extend(_composite_keys(source, table, all_tables, max_rows, composite_max_columns, composite_pool))
     out.sort(key=lambda k: (-k.score, len(k.columns), [table.column(c).position for c in k.columns]))
@@ -202,7 +209,8 @@ def _composite_keys(
     n = table.rows_profiled
     weak_unique = {
         c.name for c in table.columns
-        if c.is_unique and score_single(c, table, all_tables)[0] < 0.5
+        if c.is_unique and (score_single(c, table, all_tables)[0] < 0.5
+                            or N.refers_to_other_table(c.name, table.name, all_tables) is not None)
     }
     pool = [
         c
@@ -227,6 +235,12 @@ def _composite_keys(
         for combo in combinations(pool, k):
             names = tuple(c.name for c in sorted(combo, key=lambda c: c.position))
             if any(u <= set(names) for u in unique_sets):
+                continue
+            # A combination containing an already-unique column is not minimal; allow it only
+            # for junction tables, where every member is named after some table's key.
+            if any(c.is_unique for c in combo) and not all(
+                _named_for_a_table(c.name, table.name, all_tables) for c in combo
+            ):
                 continue
             prod = 1
             for c in combo:

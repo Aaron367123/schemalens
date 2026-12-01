@@ -102,6 +102,7 @@ def _targets(
     """Referenceable columns: each table's chosen single-column key, plus any
     other strong single-column candidate key."""
     out: list[_Target] = []
+    all_names = list(tables)
     for tname, tp in tables.items():
         chosen = pks.get(tname)
         cols: list[tuple[str, bool]] = []
@@ -109,6 +110,10 @@ def _targets(
             cols.append((chosen.columns[0], True))
         for k in candidates.get(tname, []):
             if len(k.columns) == 1 and k.exact and k.score >= 0.5 and (k.columns[0], True) not in cols:
+                # A unique column named after another table's key (film_category.film_id,
+                # store.manager_staff_id) is itself a reference, not something others point at.
+                if N.refers_to_other_table(k.columns[0], tname, all_names) is not None:
+                    continue
                 cols.append((k.columns[0], False))
         for cname, is_pk in cols:
             col = tp.column(cname)
@@ -116,10 +121,15 @@ def _targets(
     return out
 
 
-def _child_ok(col: ColumnProfile) -> bool:
+def _child_ok(col: ColumnProfile, table: str, all_tables: list[str]) -> bool:
+    # A column holding one or two values looks boolean, but if it is named exactly after
+    # another table's key (film.language_id, every film in English) it is still a reference.
+    boolean_ok = not col.boolean_like or (
+        col.inferred_type == V.INT and N.refers_to_other_table(col.name, table, all_tables) is not None
+    )
     return (
         col.inferred_type in CHILD_TYPES
-        and not col.boolean_like
+        and boolean_ok
         and col.present > 0
         and (col.length_max or 0) <= MAX_CHILD_LENGTH
         and not col.distinct_capped
@@ -158,7 +168,7 @@ def infer_relationships(
         own_pk = pks.get(tname)
         own_single_pk = own_pk.columns[0] if own_pk is not None and len(own_pk.columns) == 1 else None
         for col in tp.columns:
-            if not _child_ok(col):
+            if not _child_ok(col, tname, list(tables)):
                 continue
             counts = col.canonical_counts()
             child_vals = set(counts)
@@ -169,6 +179,8 @@ def infer_relationships(
             for tg in targets:
                 if tg.table == tname and tg.column.name == col.name:
                     continue
+                if tg.table == tname and col.name == own_single_pk:
+                    continue  # a table's own key never references another of its own columns
                 type_ok = _compatible(col.inferred_type, tg.column.inferred_type)
                 if type_ok == 0.0:
                     continue

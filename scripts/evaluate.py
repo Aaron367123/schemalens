@@ -10,11 +10,13 @@ For each dataset:
      fixed seeds and measure how many the quality checks detect, and how
      many findings are false alarms.
 
-Chinook and Northwind are development sets (heuristics were tuned on them).
-Sakila is held out: heuristics were frozen and committed before it was run.
+Chinook, Northwind and Sakila are development sets (heuristics were tuned on them;
+Sakila was the round-1 held-out set, see docs/evaluation.md). TPC-H is held out:
+its ground truth and the heuristics were committed before it was ever run.
 
 Usage:
   python scripts/fetch_datasets.py
+  python scripts/make_tpch.py                      # needs duckdb, generation only
   python scripts/evaluate.py                       # all datasets
   python scripts/evaluate.py --datasets chinook northwind --no-write
 """
@@ -40,7 +42,7 @@ from schemalens.sources import CSVSource, SQLiteSource, export_csv  # noqa: E402
 from make_messy import copy_without_constraints, make_messy  # noqa: E402
 
 DATA = ROOT / "datasets"
-ROLES = {"chinook": "development", "northwind": "development", "sakila": "held-out"}
+ROLES = {"chinook": "development", "northwind": "development", "sakila": "development", "tpch": "held-out"}
 
 
 def git_head() -> str:
@@ -54,7 +56,7 @@ def git_head() -> str:
 def run_dataset(name: str, seeds: list[int]) -> dict:
     db = DATA / f"{name}.sqlite"
     if not db.exists():
-        raise SystemExit(f"{db} missing: run scripts/fetch_datasets.py first")
+        raise SystemExit(f"{db} missing: run scripts/fetch_datasets.py (or scripts/make_tpch.py) first")
     csv_dir = DATA / "csv" / name
     if not csv_dir.exists():
         with SQLiteSource(db) as s:
@@ -118,9 +120,17 @@ def write_markdown(results: list[dict], meta: dict) -> str:
         "only if child table, child column(s), parent table and parent column(s) all match. "
         "Only relationships at or above the acceptance threshold (0.55) are counted; low-confidence suggestions are not.",
         "",
-        "**Development vs held-out.** Chinook and Northwind were used while designing the heuristics, so their "
-        "scores are optimistic. Sakila was not looked at until the scoring weights were frozen "
-        f"(commit `{meta.get('frozen_commit', 'see git log')}`); its numbers are the honest estimate.",
+        "**Development vs held-out.** Chinook, Northwind and Sakila were used while designing the heuristics, so "
+        "their scores are optimistic. TPC-H (scale factor 0.01, generated locally by `scripts/make_tpch.py`, ground "
+        "truth from the TPC-H specification) was not run until its ground truth and the heuristics were committed "
+        f"(commit `{meta.get('frozen_commit', 'see git log')}`); its numbers are the honest estimate. Its naming "
+        "style (table-prefixed columns such as `o_custkey`, keys ending in `key`) is public and was known, but no "
+        "rule was written for it.",
+        "",
+        "**History.** Round 1 held out Sakila: with the heuristics frozen at commit `1427cd5`, it scored PK precision "
+        "0.93 / recall 0.88 and FK precision 0.86 / recall 0.86. Round 2 fixed the four error causes that run "
+        "exposed (a composite key hidden by a unique foreign-key column, an attribute named after a table, a key "
+        "referencing its own table, a single-valued foreign key), which makes Sakila a development set from here on.",
         "",
     ]
     hdr = ("| Dataset | Role | Input | PK found | PK precision | PK recall | PK F1 | FK found | FK precision | "

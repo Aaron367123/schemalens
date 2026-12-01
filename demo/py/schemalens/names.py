@@ -134,7 +134,9 @@ def name_evidence(child_col: str, parent_table: str, parent_col: str) -> tuple[f
         if c == s:
             return 0.8, f"'{child_col}' is the parent table name"
     for s in stems:
-        if len(s) >= 4 and s in core:
+        # "<prefix><table>" plus nothing or a key word: rental_duration describes a rental, it
+        # doesn't point at one, so a trailing ordinary word disqualifies the match.
+        if len(s) >= 4 and s in core and core[core.index(s) + len(s):] in ("", "ref", "fk"):
             return 0.75, f"'{child_col}' contains the parent table name '{s}'"
     if any(s.startswith(p) or s == p for s in stems for p in PERSON_TABLES):
         for w in sorted(ROLE_WORDS, key=len, reverse=True):
@@ -142,7 +144,9 @@ def name_evidence(child_col: str, parent_table: str, parent_col: str) -> tuple[f
                 return 0.7, f"role name '{child_col}' (~'{w}') pointing at a people table"
     toks = [t for t in tokens(child_col) if t not in KEY_SUFFIXES]
     for t in toks:
-        if len(t) >= 4 and any(s.startswith(t) for s in stems):
+        # an abbreviation (ship -> shippers); the full table name followed by another word was
+        # handled (and rejected) by the rule above
+        if len(t) >= 4 and any(s.startswith(t) and s != t for s in stems):
             return 0.55, f"'{child_col}' word '{t}' is a prefix of '{parent_table}'"
     best = max((SequenceMatcher(None, core, s).ratio() for s in stems), default=0.0)
     if best >= 0.8 and len(core) >= 4:
