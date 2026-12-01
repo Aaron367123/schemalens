@@ -198,15 +198,21 @@ columns, and missing values encoded more than one way (NULL, `''`, `'N/A'`).
 
 ## Evaluation
 
-`python scripts/fetch_datasets.py && python scripts/evaluate.py` regenerates
+`python scripts/fetch_datasets.py && python scripts/make_tpch.py && python scripts/evaluate.py` regenerates
 [`docs/evaluation.md`](docs/evaluation.md) and `docs/evaluation.json`. Ground truth is each database's
 declared PRIMARY KEY / FOREIGN KEY constraints; inference runs with `--ignore-declared` on the SQLite file
 and on a CSV export of every table (no types at all). A relationship is correct only if child table,
 child column, parent table and parent column all match.
 
-Chinook and Northwind are **development** sets: the heuristics were designed while looking at them, so
-their scores are optimistic. **Sakila was held out**: the weights were frozen and committed (`1427cd5`)
-before it was run for the first time, and nothing in the inference was changed afterwards.
+Chinook, Northwind and Sakila are **development** sets: the heuristics were designed or corrected while
+looking at them, so their scores are optimistic. The evaluation is run in rounds, each with a fresh
+held-out set:
+
+- **Round 1** held out **Sakila**. With the weights frozen and committed (`1427cd5`) before it was ever
+  run, it scored PK precision 0.93 / recall 0.88 and FK precision 0.86 / recall 0.86.
+- **Round 2** fixed the four error causes Sakila exposed (below), which makes Sakila a development set,
+  and holds out **TPC-H**. Its ground truth was written from the TPC-H specification and committed
+  (`bd26596`) and the heuristics frozen (`0db1a2a`) before schemalens was run on it once.
 
 | Dataset | Role | Input | PK precision | PK recall | PK F1 | FK precision | FK recall | FK F1 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -214,59 +220,76 @@ before it was run for the first time, and nothing in the inference was changed a
 | | | CSV | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
 | Northwind (13 tables, 13 FKs) | development | SQLite | 1.00 | 0.85 | 0.92 | 1.00 | 0.85 | 0.92 |
 | | | CSV | 1.00 | 0.85 | 0.92 | 1.00 | 0.85 | 0.92 |
-| **Sakila (16 tables, 22 FKs)** | **held-out** | SQLite | 0.93 | 0.88 | 0.90 | 0.86 | 0.86 | 0.86 |
-| | | CSV | 0.93 | 0.88 | 0.90 | 0.86 | 0.86 | 0.86 |
+| Sakila (16 tables, 22 FKs) | development (round-1 held-out) | SQLite | 1.00 | 0.94 | 0.97 | 1.00 | 0.95 | 0.98 |
+| | | CSV | 1.00 | 0.94 | 0.97 | 1.00 | 0.95 | 0.98 |
+| **TPC-H (8 tables, 10 FKs)** | **held-out** | SQLite | 1.00 | 1.00 | 1.00 | 1.00 | 0.70 | 0.82 |
+| | | CSV | 1.00 | 1.00 | 1.00 | 1.00 | 0.70 | 0.82 |
 
-SQLite and CSV results are identical on all three datasets, which is the point of inferring from values
-rather than declared types.
+TPC-H (scale factor 0.01, about 87,000 rows) is generated locally by `scripts/make_tpch.py` using
+DuckDB's built-in `dbgen`, so nothing is downloaded or redistributed. It is a useful test because its
+naming differs from every development set: columns carry a table prefix (`o_custkey` references
+`customer.c_custkey`) and keys end in `key`. That style is public and was known in advance, but no rule
+was written for it. SQLite and CSV results are identical on all four datasets, which is the point of
+inferring from values rather than declared types.
 
 Every miss, with the reason the harness extracted:
 
 - **Northwind** (2 PK and 2 FK misses): `CustomerCustomerDemo` and `CustomerDemographics` are empty
   tables. There is nothing to infer from, and the tool does not guess.
-- **Sakila, held-out** (2 PK errors; 3 false-positive and 3 missed relationships):
-  - `film_text` is empty (PK missed).
-  - `film_category`: every film has exactly one category in this data, so `film_id` alone is unique;
-    it scored 0.50 and the composite `(film_id, category_id)` was never searched. That key then made
-    `film.film_id` and `film_category.film_id` a one-to-one pair with identical value sets, and the tie
-    was broken the wrong way (false positive `film.film_id -> film_category.film_id`, miss on the reverse).
-  - False positive `film.rental_duration -> rental.rental_id` (0.78): the "contains the table name
-    `rental`" rule is too generous, and the values 3..7 sit inside any integer key.
-  - False positive `store.store_id -> store.manager_staff_id` (0.65): a 2-row table; `store_id` matched
-    the parent *table* name although the parent *column* is not that table's key.
-  - Missed `film.language_id -> language.language_id`: every film has language 1, so the column holds a
-    single value and is treated as boolean-like.
-  - Missed `film.original_language_id -> language.language_id`: always NULL. Nothing to infer from.
+- **Sakila**: `film_text` is empty, and `film.original_language_id` is always NULL. In round 1 it also
+  showed four real flaws, each fixed with a general rule and a unit test that fails on the old code:
+  - `film_category`: every film has one category, so `film_id` alone was unique and the composite
+    `(film_id, category_id)` was never searched. A unique column named after *another* table's key no
+    longer blocks the composite search, but the composite must be a junction (every column named after
+    a table's key), so one-to-one extension tables keep their single key.
+  - `film.rental_duration -> rental.rental_id`: "<table name> + an ordinary word" describes the table,
+    it doesn't point at it, so it no longer counts as naming evidence (`ShipVia -> Shippers` still does).
+  - `store.store_id -> store.manager_staff_id`: a table's own key never references another of its own
+    columns, and a unique column named after another table's key is not a target for references.
+  - `film.language_id` holds only the value 1 and was skipped as boolean-like. A single-valued column
+    named exactly after another table's key is now still considered.
+- **TPC-H, held-out** (3 FK misses, no false positives, every primary key right including the two
+  composite ones):
+  - `lineitem.(l_partkey, l_suppkey) -> partsupp`: a composite foreign key. Only single-column foreign
+    keys are inferred.
+  - `orders.o_custkey -> customer.c_custkey` and `lineitem.l_suppkey -> supplier.s_suppkey`: no naming
+    rule connects `o_custkey` to `customer` (the prefix hides the shared word), and the values also fit
+    inside `part.p_partkey`, so both scored below the acceptance threshold (0.42 and 0.34) in a tie.
 
 ### Messy-migration detection
 
 `scripts/make_messy.py` copies a clean database without constraints and injects known problems with a
 fixed seed (about 2% of rows each, two of each kind where the schema allows), writing a manifest of what
-went where. Over seeds 1-3 on all three databases (129 injected problems):
+went where. Over seeds 1-3:
 
-| Problem | Injected | Detected |
-|---|---:|---:|
-| orphaned FK values | 18 | 17 |
-| duplicate keys (double-loaded rows) | 18 | 18 |
-| NULL keys | 18 | 18 |
-| leading/trailing whitespace | 18 | 18 |
-| case-only variants | 12 | 12 |
-| mixed date formats | 15 | 15 |
-| empty string vs NULL | 12 | 12 |
-| mixed types | 18 | 18 |
-| **total** | **129** | **128 (99%)** |
+| Dataset | Role | Injected | Detected | Recall | False alarms |
+|---|---|---:|---:|---:|---:|
+| Chinook | development | 45 | 45 | 1.00 | 0 |
+| Northwind | development | 48 | 48 | 1.00 | 0 |
+| Sakila | development | 36 | 35 | 0.97 | 0 |
+| **TPC-H** | **held-out** | **42** | **22** | **0.52** | 0 |
 
-There was one false alarm across the nine runs: on Sakila, the false `film.rental_duration ->
-rental.rental_id` relationship produced an "orphaned rows" finding. The one miss is orphans injected into
-Sakila's single-valued `film.language_id`, whose relationship was never found (above). Read these numbers
-for what they are: the generator and the checks were written together and the injected problem types map
-one-to-one onto the checks, so this shows that the checks fire at ~2% contamination on real schemas and
-stay quiet otherwise, not that they catch every problem a real client export has.
+On the development sets 128 of 129 injected problems are found, but the held-out set shows that number
+is optimistic, for two reasons:
 
-The clean databases also produce findings, and they are real: Chinook has `'Edinburgh '` with a trailing
-space (1 customer, 7 invoices), and the Northwind port mixes `YYYY-MM-DD` and `YYYY-MM-DD hh:mm:ss` in its
+- **Damaged keys with prefixed names.** When duplicates or NULLs are injected into a key, the column is
+  no longer unique, and with declared constraints ignored the tool only treats a near-unique column as a
+  damaged key if it has a familiar own-key name (`id`, `nation_id`, `NationKey`). `n_nationkey` doesn't
+  match, so no key is inferred for that table and the duplicate and NULL-key checks never run (12 of the
+  20 misses). The orphan checks that depend on the missed relationships account for 6 more.
+- **Case variants in a high-cardinality column** (`o_clerk`, about 1,300 distinct values) are not
+  flagged: that check is aimed at categorical columns (2 misses).
+
+The generator and the checks were written together and the problem types map one-to-one onto the
+checks, so even the development numbers show that the checks fire at ~2% contamination on real schemas
+and stay quiet otherwise, not that they catch everything a real client export contains.
+
+The clean databases also produce findings, and most are real: Chinook has `'Edinburgh '` with a trailing
+space (1 customer, 7 invoices); the Northwind port mixes `YYYY-MM-DD` and `YYYY-MM-DD hh:mm:ss` in its
 order dates (830 of 16,282 rows) and has a `'Val2 '` customer ID with a trailing space that 159 orders
-reference. These were verified with SQL.
+reference; TPC-H's generated text fields end in spaces (3,588 of 15,000 order comments). One is a false
+positive the harness can't label: TPC-H's `l_shipinstruct` has a legitimate value `'NONE'`, which the
+tool reads as a missing-value marker. These were verified with SQL.
 
 ## Browser demo
 
@@ -287,16 +310,16 @@ the package drifts from `src/`.
 
 ## Limitations
 
-- **Single-column foreign keys only.** Composite FKs would count as misses (none of the three evaluation
-  datasets has one).
+- **Single-column foreign keys only.** Composite FKs are missed (TPC-H's `lineitem -> partsupp`).
+- **Table-prefixed names** (`o_custkey`, `n_nationkey`) give no naming evidence, so their relationships
+  stay below the acceptance threshold, and a damaged key with such a name is not recognised (TPC-H).
 - **Naming matters.** Without naming evidence a relationship is at most a suggestion, by design. Role
   names outside a small built-in list end up as suggestions (`SupportRepId -> Employee` works;
   `prescriber_id -> providers` in the clinic demo does not).
-- **One-to-one ties** between identical key sets can be resolved in the wrong direction (Sakila
-  `film_category`).
-- **Uniqueness is a property of the data you have**, not of the business rule: a junction table in which
-  each left row happens to have one right row gets a single-column key.
-- Tiny tables give weak evidence, and single-valued columns are ignored as FK children.
+- **Uniqueness is a property of the data you have**, not of the business rule. Junction tables are now
+  handled when every column is named after a table's key; other accidental uniqueness can still win.
+- Tiny tables give weak evidence, and single-valued columns are only considered as FK children when
+  their name matches another table's key exactly.
 - Above `--max-rows` the profile is a deterministic systematic sample, so counts on those tables are
   estimates, and uniqueness and containment are only checked on the sample.
 - Date detection covers common formats (ISO, `MM/DD/YYYY`, `DD/MM/YYYY`, `DD.MM.YYYY`, `DD-Mon-YYYY`,

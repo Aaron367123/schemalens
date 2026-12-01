@@ -1,14 +1,14 @@
 {
   "meta": {
     "version": "0.1.0",
-    "commit": "1427cd5",
-    "date": "2026-11-25",
+    "commit": "0db1a2a",
+    "date": "2026-12-01",
     "seeds": [
       1,
       2,
       3
     ],
-    "frozen_commit": "1427cd5"
+    "frozen_commit": "0db1a2a"
   },
   "results": [
     {
@@ -38,7 +38,7 @@
         },
         "pk_errors": [],
         "fk_errors": [],
-        "seconds": 0.35
+        "seconds": 0.37
       },
       "csv": {
         "dataset": "chinook",
@@ -61,7 +61,7 @@
         },
         "pk_errors": [],
         "fk_errors": [],
-        "seconds": 0.44
+        "seconds": 0.36
       },
       "messy": {
         "baseline_findings": [
@@ -589,7 +589,7 @@
             "reason": "child table is empty"
           }
         ],
-        "seconds": 8.46
+        "seconds": 6.14
       },
       "csv": {
         "dataset": "northwind",
@@ -643,7 +643,7 @@
             "reason": "child table is empty"
           }
         ],
-        "seconds": 7.46
+        "seconds": 6.89
       },
       "messy": {
         "baseline_findings": [
@@ -1150,7 +1150,7 @@
     },
     {
       "dataset": "sakila",
-      "role": "held-out",
+      "role": "development",
       "tables": 16,
       "declared_pks": 16,
       "declared_fks": 22,
@@ -1158,34 +1158,22 @@
         "dataset": "sakila",
         "variant": "sqlite",
         "pk": {
-          "tp": 14,
-          "fp": 1,
-          "fn": 2,
-          "precision": 0.9333,
-          "recall": 0.875,
-          "f1": 0.9032
+          "tp": 15,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.9677
         },
         "fk": {
-          "tp": 19,
-          "fp": 3,
-          "fn": 3,
-          "precision": 0.8636,
-          "recall": 0.8636,
-          "f1": 0.8636
+          "tp": 21,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9545,
+          "f1": 0.9767
         },
         "pk_errors": [
-          {
-            "table": "film_category",
-            "declared": [
-              "film_id",
-              "category_id"
-            ],
-            "inferred": [
-              "film_id"
-            ],
-            "type": "wrong",
-            "reason": "composite key not searched: single column film_id is unique in the data and scored 0.50 (>= 0.5)"
-          },
           {
             "table": "film_text",
             "declared": [
@@ -1198,73 +1186,33 @@
         ],
         "fk_errors": [
           {
-            "type": "false_positive",
-            "relationship": "film.film_id -> film_category.film_id",
-            "confidence": 1.0,
-            "reason": "100.0% of 1000 distinct values (and 100.0% of rows) found in film_category.film_id (+0.35); name: same name as parent key 'film_id' (+0.50); types: int -> int (+0.15); best of 4 candidate parents (next: payment.payment_id at 0.00)"
-          },
-          {
-            "type": "false_positive",
-            "relationship": "film.rental_duration -> rental.rental_id",
-            "confidence": 0.775,
-            "reason": "100.0% of 5 distinct values (and 100.0% of rows) found in rental.rental_id (+0.35); name: 'rental_duration' contains the parent table name 'rental' (+0.38); types: int -> int (+0.15); only 5 distinct value(s): weak evidence (-0.10); best of 11 candidate parents (next: payment.payment_id at 0.00)"
-          },
-          {
-            "type": "false_positive",
-            "relationship": "store.store_id -> store.manager_staff_id",
-            "confidence": 0.65,
-            "reason": "100.0% of 2 distinct values (and 100.0% of rows) found in store.manager_staff_id (+0.35); name: 'store_id' = <store> + key suffix (+0.50); types: int -> int (+0.15); 'store_id' is store's own key (-0.35); best of 14 candidate parents (next: payment.payment_id at 0.00)"
-          },
-          {
-            "type": "false_negative",
-            "relationship": "film.language_id -> language.language_id",
-            "reason": "child column holds only [1]: treated as boolean-like and not considered as a foreign key"
-          },
-          {
             "type": "false_negative",
             "relationship": "film.original_language_id -> language.language_id",
             "reason": "child column has no values"
-          },
-          {
-            "type": "false_negative",
-            "relationship": "film_category.film_id -> film.film_id",
-            "reason": "dropped in favour of the reverse direction film.film_id -> film_category.film_id: the two columns hold identical key sets (one-to-one), and the tie (1.00 each) was broken the wrong way"
           }
         ],
-        "seconds": 3.53
+        "seconds": 2.52
       },
       "csv": {
         "dataset": "sakila",
         "variant": "csv",
         "pk": {
-          "tp": 14,
-          "fp": 1,
-          "fn": 2,
-          "precision": 0.9333,
-          "recall": 0.875,
-          "f1": 0.9032
+          "tp": 15,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.9677
         },
         "fk": {
-          "tp": 19,
-          "fp": 3,
-          "fn": 3,
-          "precision": 0.8636,
-          "recall": 0.8636,
-          "f1": 0.8636
+          "tp": 21,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9545,
+          "f1": 0.9767
         },
         "pk_errors": [
-          {
-            "table": "film_category",
-            "declared": [
-              "film_id",
-              "category_id"
-            ],
-            "inferred": [
-              "film_id"
-            ],
-            "type": "wrong",
-            "reason": "composite key not searched: single column film_id is unique in the data and scored 0.50 (>= 0.5)"
-          },
           {
             "table": "film_text",
             "declared": [
@@ -1277,40 +1225,12 @@
         ],
         "fk_errors": [
           {
-            "type": "false_positive",
-            "relationship": "film.film_id -> film_category.film_id",
-            "confidence": 1.0,
-            "reason": "100.0% of 1000 distinct values (and 100.0% of rows) found in film_category.film_id (+0.35); name: same name as parent key 'film_id' (+0.50); types: int -> int (+0.15); best of 4 candidate parents (next: payment.payment_id at 0.00)"
-          },
-          {
-            "type": "false_positive",
-            "relationship": "film.rental_duration -> rental.rental_id",
-            "confidence": 0.775,
-            "reason": "100.0% of 5 distinct values (and 100.0% of rows) found in rental.rental_id (+0.35); name: 'rental_duration' contains the parent table name 'rental' (+0.38); types: int -> int (+0.15); only 5 distinct value(s): weak evidence (-0.10); best of 11 candidate parents (next: payment.payment_id at 0.00)"
-          },
-          {
-            "type": "false_positive",
-            "relationship": "store.store_id -> store.manager_staff_id",
-            "confidence": 0.65,
-            "reason": "100.0% of 2 distinct values (and 100.0% of rows) found in store.manager_staff_id (+0.35); name: 'store_id' = <store> + key suffix (+0.50); types: int -> int (+0.15); 'store_id' is store's own key (-0.35); best of 14 candidate parents (next: payment.payment_id at 0.00)"
-          },
-          {
-            "type": "false_negative",
-            "relationship": "film.language_id -> language.language_id",
-            "reason": "child column holds only [1]: treated as boolean-like and not considered as a foreign key"
-          },
-          {
             "type": "false_negative",
             "relationship": "film.original_language_id -> language.language_id",
             "reason": "child column has no values"
-          },
-          {
-            "type": "false_negative",
-            "relationship": "film_category.film_id -> film.film_id",
-            "reason": "dropped in favour of the reverse direction film.film_id -> film_category.film_id: the two columns hold identical key sets (one-to-one), and the tie (1.00 each) was broken the wrong way"
           }
         ],
-        "seconds": 3.73
+        "seconds": 2.63
       },
       "messy": {
         "baseline_findings": [],
@@ -1597,12 +1517,7 @@
             },
             "missed": [],
             "pre_existing": [],
-            "false_alarms": [
-              {
-                "id": "orphaned_rows:film.rental_duration",
-                "message": "20 row(s) (2.0%) in film.rental_duration reference 3 value(s) missing from rental.rental_id"
-              }
-            ],
+            "false_alarms": [],
             "seed": 3,
             "manifest": [
               {
@@ -1687,6 +1602,704 @@
                 "table": "film",
                 "column": "rental_duration",
                 "rows": 20,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "tpch",
+      "role": "held-out",
+      "tables": 8,
+      "declared_pks": 8,
+      "declared_fks": 10,
+      "sqlite": {
+        "dataset": "tpch",
+        "variant": "sqlite",
+        "pk": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fk": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235
+        },
+        "pk_errors": [],
+        "fk_errors": [
+          {
+            "type": "false_negative",
+            "relationship": "lineitem.l_partkey,l_suppkey -> partsupp.ps_partkey,ps_suppkey",
+            "reason": "composite foreign key: only single-column FKs are inferred"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "lineitem.l_suppkey -> supplier.s_suppkey",
+            "reason": "lost to part.p_partkey (0.34 vs 0.34)"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "orders.o_custkey -> customer.c_custkey",
+            "reason": "lost to part.p_partkey (0.42 vs 0.42)"
+          }
+        ],
+        "seconds": 3.76
+      },
+      "csv": {
+        "dataset": "tpch",
+        "variant": "csv",
+        "pk": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "fk": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235
+        },
+        "pk_errors": [],
+        "fk_errors": [
+          {
+            "type": "false_negative",
+            "relationship": "lineitem.l_partkey,l_suppkey -> partsupp.ps_partkey,ps_suppkey",
+            "reason": "composite foreign key: only single-column FKs are inferred"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "lineitem.l_suppkey -> supplier.s_suppkey",
+            "reason": "lost to part.p_partkey (0.34 vs 0.34)"
+          },
+          {
+            "type": "false_negative",
+            "relationship": "orders.o_custkey -> customer.c_custkey",
+            "reason": "lost to part.p_partkey (0.42 vs 0.42)"
+          }
+        ],
+        "seconds": 4.38
+      },
+      "messy": {
+        "baseline_findings": [
+          "empty_vs_null:lineitem.l_shipinstruct",
+          "whitespace:customer.c_address",
+          "whitespace:customer.c_comment",
+          "whitespace:lineitem.l_comment",
+          "whitespace:nation.n_comment",
+          "whitespace:orders.o_comment",
+          "whitespace:part.p_comment",
+          "whitespace:partsupp.ps_comment",
+          "whitespace:region.r_comment",
+          "whitespace:supplier.s_address",
+          "whitespace:supplier.s_comment"
+        ],
+        "runs": [
+          {
+            "injected": 14,
+            "detected": 7,
+            "recall": 0.5,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 0
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 0
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 0
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 1
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [
+              {
+                "kind": "orphans",
+                "table": "orders",
+                "column": "o_custkey",
+                "rows": 300,
+                "note": "references missing customer.c_custkey values [2500, 2501]"
+              },
+              {
+                "kind": "orphans",
+                "table": "partsupp",
+                "column": "ps_suppkey",
+                "rows": 160,
+                "note": "references missing supplier.s_suppkey values [1100, 1101]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "nation",
+                "column": "n_nationkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "supplier",
+                "column": "s_suppkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "part",
+                "column": "p_partkey",
+                "rows": 40,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "customer",
+                "column": "c_custkey",
+                "rows": 30,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "case_variants",
+                "table": "orders",
+                "column": "o_clerk",
+                "rows": 300,
+                "note": ""
+              }
+            ],
+            "pre_existing": [
+              "empty_vs_null:lineitem.l_shipinstruct",
+              "whitespace:customer.c_address",
+              "whitespace:customer.c_comment",
+              "whitespace:lineitem.l_comment",
+              "whitespace:nation.n_comment",
+              "whitespace:orders.o_comment",
+              "whitespace:part.p_comment",
+              "whitespace:partsupp.ps_comment",
+              "whitespace:region.r_comment",
+              "whitespace:supplier.s_address",
+              "whitespace:supplier.s_comment"
+            ],
+            "false_alarms": [],
+            "seed": 1,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "orders",
+                "column": "o_custkey",
+                "rows": 300,
+                "note": "references missing customer.c_custkey values [2500, 2501]"
+              },
+              {
+                "kind": "orphans",
+                "table": "partsupp",
+                "column": "ps_suppkey",
+                "rows": 160,
+                "note": "references missing supplier.s_suppkey values [1100, 1101]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "nation",
+                "column": "n_nationkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "supplier",
+                "column": "s_suppkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "part",
+                "column": "p_partkey",
+                "rows": 40,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "customer",
+                "column": "c_custkey",
+                "rows": 30,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "orders",
+                "column": "o_orderpriority",
+                "rows": 300,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "part",
+                "column": "p_type",
+                "rows": 40,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "orders",
+                "column": "o_clerk",
+                "rows": 300,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "part",
+                "column": "p_mfgr",
+                "rows": 40,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "lineitem",
+                "column": "l_shipdate",
+                "rows": 500,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "orders",
+                "column": "o_orderdate",
+                "rows": 300,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "partsupp",
+                "column": "ps_supplycost",
+                "rows": 160,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "lineitem",
+                "column": "l_quantity",
+                "rows": 500,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          },
+          {
+            "injected": 14,
+            "detected": 8,
+            "recall": 0.5714,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 0
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 0
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 0
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 2
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [
+              {
+                "kind": "orphans",
+                "table": "lineitem",
+                "column": "l_orderkey",
+                "rows": 500,
+                "note": "references missing orders.o_orderkey values [61000, 61001]"
+              },
+              {
+                "kind": "orphans",
+                "table": "partsupp",
+                "column": "ps_suppkey",
+                "rows": 160,
+                "note": "references missing supplier.s_suppkey values [1100, 1101]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "customer",
+                "column": "c_custkey",
+                "rows": 30,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "nation",
+                "column": "n_nationkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "orders",
+                "column": "o_orderkey",
+                "rows": 300,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "supplier",
+                "column": "s_suppkey",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              }
+            ],
+            "pre_existing": [
+              "whitespace:lineitem.l_comment",
+              "empty_vs_null:lineitem.l_shipinstruct",
+              "whitespace:customer.c_address",
+              "whitespace:customer.c_comment",
+              "whitespace:nation.n_comment",
+              "whitespace:orders.o_comment",
+              "whitespace:part.p_comment",
+              "whitespace:partsupp.ps_comment",
+              "whitespace:region.r_comment",
+              "whitespace:supplier.s_address",
+              "whitespace:supplier.s_comment"
+            ],
+            "false_alarms": [],
+            "seed": 2,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "lineitem",
+                "column": "l_orderkey",
+                "rows": 500,
+                "note": "references missing orders.o_orderkey values [61000, 61001]"
+              },
+              {
+                "kind": "orphans",
+                "table": "partsupp",
+                "column": "ps_suppkey",
+                "rows": 160,
+                "note": "references missing supplier.s_suppkey values [1100, 1101]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "customer",
+                "column": "c_custkey",
+                "rows": 30,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "nation",
+                "column": "n_nationkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "orders",
+                "column": "o_orderkey",
+                "rows": 300,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "supplier",
+                "column": "s_suppkey",
+                "rows": 3,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "orders",
+                "column": "o_clerk",
+                "rows": 300,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "lineitem",
+                "column": "l_shipmode",
+                "rows": 500,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "part",
+                "column": "p_brand",
+                "rows": 40,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "part",
+                "column": "p_mfgr",
+                "rows": 40,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "lineitem",
+                "column": "l_commitdate",
+                "rows": 500,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "orders",
+                "column": "o_orderdate",
+                "rows": 300,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "lineitem",
+                "column": "l_discount",
+                "rows": 500,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "part",
+                "column": "p_size",
+                "rows": 40,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              }
+            ]
+          },
+          {
+            "injected": 14,
+            "detected": 7,
+            "recall": 0.5,
+            "per_kind": {
+              "orphans": {
+                "injected": 2,
+                "detected": 0
+              },
+              "duplicate_key": {
+                "injected": 2,
+                "detected": 0
+              },
+              "null_key": {
+                "injected": 2,
+                "detected": 0
+              },
+              "whitespace": {
+                "injected": 2,
+                "detected": 2
+              },
+              "case_variants": {
+                "injected": 2,
+                "detected": 1
+              },
+              "date_format": {
+                "injected": 2,
+                "detected": 2
+              },
+              "mixed_types": {
+                "injected": 2,
+                "detected": 2
+              }
+            },
+            "missed": [
+              {
+                "kind": "orphans",
+                "table": "lineitem",
+                "column": "l_suppkey",
+                "rows": 500,
+                "note": "references missing supplier.s_suppkey values [1100, 1101]"
+              },
+              {
+                "kind": "orphans",
+                "table": "orders",
+                "column": "o_custkey",
+                "rows": 300,
+                "note": "references missing customer.c_custkey values [2500, 2501]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "supplier",
+                "column": "s_suppkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "nation",
+                "column": "n_nationkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "part",
+                "column": "p_partkey",
+                "rows": 40,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "customer",
+                "column": "c_custkey",
+                "rows": 30,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "case_variants",
+                "table": "orders",
+                "column": "o_clerk",
+                "rows": 300,
+                "note": ""
+              }
+            ],
+            "pre_existing": [
+              "empty_vs_null:lineitem.l_shipinstruct",
+              "whitespace:customer.c_address",
+              "whitespace:customer.c_comment",
+              "whitespace:lineitem.l_comment",
+              "whitespace:nation.n_comment",
+              "whitespace:orders.o_comment",
+              "whitespace:part.p_comment",
+              "whitespace:partsupp.ps_comment",
+              "whitespace:region.r_comment",
+              "whitespace:supplier.s_address",
+              "whitespace:supplier.s_comment"
+            ],
+            "false_alarms": [],
+            "seed": 3,
+            "manifest": [
+              {
+                "kind": "orphans",
+                "table": "lineitem",
+                "column": "l_suppkey",
+                "rows": 500,
+                "note": "references missing supplier.s_suppkey values [1100, 1101]"
+              },
+              {
+                "kind": "orphans",
+                "table": "orders",
+                "column": "o_custkey",
+                "rows": 300,
+                "note": "references missing customer.c_custkey values [2500, 2501]"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "supplier",
+                "column": "s_suppkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "duplicate_key",
+                "table": "nation",
+                "column": "n_nationkey",
+                "rows": 3,
+                "note": "exact duplicate rows inserted (double load)"
+              },
+              {
+                "kind": "null_key",
+                "table": "part",
+                "column": "p_partkey",
+                "rows": 40,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "null_key",
+                "table": "customer",
+                "column": "c_custkey",
+                "rows": 30,
+                "note": "copies of rows inserted with a NULL key"
+              },
+              {
+                "kind": "whitespace",
+                "table": "customer",
+                "column": "c_mktsegment",
+                "rows": 30,
+                "note": ""
+              },
+              {
+                "kind": "whitespace",
+                "table": "part",
+                "column": "p_container",
+                "rows": 40,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "orders",
+                "column": "o_clerk",
+                "rows": 300,
+                "note": ""
+              },
+              {
+                "kind": "case_variants",
+                "table": "part",
+                "column": "p_mfgr",
+                "rows": 40,
+                "note": ""
+              },
+              {
+                "kind": "date_format",
+                "table": "lineitem",
+                "column": "l_shipdate",
+                "rows": 500,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "date_format",
+                "table": "orders",
+                "column": "o_orderdate",
+                "rows": 300,
+                "note": "ISO dates rewritten as MM/DD/YYYY"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "part",
+                "column": "p_size",
+                "rows": 40,
+                "note": "'TBD'/'unknown'/'12 units' in a numeric column"
+              },
+              {
+                "kind": "mixed_types",
+                "table": "partsupp",
+                "column": "ps_availqty",
+                "rows": 160,
                 "note": "'TBD'/'unknown'/'12 units' in a numeric column"
               }
             ]
