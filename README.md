@@ -1,6 +1,12 @@
 # schemalens
 
+[![CI](https://github.com/Aaron367123/schemalens/actions/workflows/ci.yml/badge.svg)](https://github.com/Aaron367123/schemalens/actions/workflows/ci.yml)
+
 Reverse-engineer the schema of an unknown database or folder of CSVs.
+
+**[Try it in your browser](https://aaron367123.github.io/demos/schemalens/index.html?autorun=clinic)**
+(the real package running on Pyodide; files you drop in never leave your machine) ·
+[Case study](https://aaron367123.github.io/projects/schemalens.html)
 
 Point it at a SQLite file or a directory of CSV exports with no documentation and it tells you what is in
 there: the type of every column (from the values, not the declared types), the primary key of every table,

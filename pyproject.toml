@@ -18,6 +18,11 @@ classifiers = [
     "Environment :: Console",
 ]
 
+[project.urls]
+Homepage = "https://aaron367123.github.io/projects/schemalens.html"
+Repository = "https://github.com/Aaron367123/schemalens"
+Demo = "https://aaron367123.github.io/demos/schemalens/index.html"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
 
